@@ -1,3 +1,4 @@
+const recoveryLinkRequested=location.hash.includes('type=recovery')||new URLSearchParams(location.search).get('recovery')==='1';
 const supabaseClient=window.supabase.createClient(SUPABASE_URL,SUPABASE_PUBLISHABLE_KEY);
 window.remoteEnabled=true;
 
@@ -60,10 +61,10 @@ document.getElementById("recoverAdminPassword").addEventListener("click",async()
   try{await remoteRecoverPassword();errorBox.style.color="#25823a";errorBox.textContent="Te hemos enviado un correo. Abre el enlace para entrar y elegir una contraseña nueva."}catch(error){errorBox.style.color="";errorBox.textContent=error.message}
 });
 
-supabaseClient.auth.getSession().then(({data:sessionData})=>{if(sessionData.session)window.enterAdmin?.()});
+supabaseClient.auth.getSession().then(({data:sessionData})=>{if(!sessionData.session)return;if(recoveryLinkRequested){location.replace(adminRecoveryUrl());return}window.enterAdmin?.()});
 supabaseClient.auth.onAuthStateChange((event,session)=>{
   if(session&&event==="PASSWORD_RECOVERY"){setTimeout(()=>location.replace(adminRecoveryUrl()),0);return}
-  if(session&&event==="SIGNED_IN")setTimeout(()=>window.enterAdmin?.(),0)
+  if(session&&event==="SIGNED_IN")setTimeout(()=>recoveryLinkRequested?location.replace(adminRecoveryUrl()):window.enterAdmin?.(),0)
 });
 
 initializeRemoteData();
