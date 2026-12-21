@@ -1,0 +1,14 @@
+{
+  "name":"Ronda Final Administración",
+  "short_name":"RF Admin",
+  "description":"Administración móvil de Ronda Final Fantasy League",
+  "start_url":"./",
+  "scope":"./",
+  "display":"standalone",
+  "orientation":"any",
+  "background_color":"#0e090a",
+  "theme_color":"#19090c",
+  "icons":[
+    {"src":"../imagenes/liga/ronda_final_crest_512.png","sizes":"512x512","type":"image/png","purpose":"any maskable"}
+  ]
+}

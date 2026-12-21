@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <meta name="theme-color" content="#19090c">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-title" content="RF Admin">
+  <title>RF Admin</title>
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="icon" href="../imagenes/liga/ronda_final_crest_512.png">
+  <link rel="apple-touch-icon" href="../imagenes/liga/ronda_final_crest_512.png">
+  <link rel="stylesheet" href="styles.css?v=1">
+</head>
+<body>
+  <div class="app-shell">
+    <header class="topbar">
+      <a class="brand" href="#resumen"><img src="../imagenes/liga/ronda_final_crest_512.png" alt=""><span><b>RF</b><small>ADMIN</small></span></a>
+      <div class="top-actions"><span class="sync-state" id="syncState">Sin conectar</span><button class="icon-button" id="installButton" hidden>Instalar</button><button class="icon-button" id="logoutButton" hidden>Salir</button></div>
+    </header>
+
+    <aside class="sidebar" id="sidebar">
+      <nav>
+        <a href="#resumen" data-view="resumen" class="active"><i>◆</i><span>Resumen</span></a>
+        <a href="#jornadas" data-view="jornadas"><i>01</i><span>Jornadas</span></a>
+        <a href="#equipos" data-view="equipos"><i>02</i><span>Equipos</span></a>
+        <a href="#rankings" data-view="rankings"><i>03</i><span>Rankings</span></a>
+        <a href="#copas" data-view="copas"><i>04</i><span>Copas</span></a>
+        <a href="#contenido" data-view="contenido"><i>05</i><span>Contenido</span></a>
+        <a href="#seguridad" data-view="seguridad"><i>06</i><span>Seguridad</span></a>
+      </nav>
+      <a class="public-link" href="../" target="_blank">Ver web pública ↗</a>
+    </aside>
+
+    <main id="mainContent">
+      <section class="view active" id="view-resumen">
+        <div class="page-title"><div><small>CENTRO DE CONTROL</small><h1>Resumen</h1></div><button class="primary" data-save>Publicar cambios</button></div>
+        <div class="hero"><div><small id="seasonLabel">TEMPORADA</small><h2>Todo Ronda Final<br>en tu mano.</h2><p>Administra los datos desde el móvil y publícalos directamente en la web.</p></div><img src="../imagenes/liga/ronda_final_crest_512.png" alt=""></div>
+        <div class="metrics" id="metrics"></div>
+        <div class="panel"><div class="panel-head"><div><small>ACCESO RÁPIDO</small><h3>¿Qué quieres actualizar?</h3></div></div><div class="quick-grid"><button data-go="jornadas"><b>+ Puntos</b><span>Cargar una jornada completa</span></button><button data-go="equipos"><b>Editar equipo</b><span>Manager, división y escudo</span></button><button data-go="rankings"><b>Top jugadores</b><span>Robos, cláusulas y puntos</span></button><button data-go="copas"><b>Resultados de copa</b><span>Marcadores y ganadores</span></button></div></div>
+        <div class="panel activity"><div class="panel-head"><div><small>ESTADO</small><h3>Última publicación</h3></div></div><p id="lastUpdate">Cargando…</p><p class="muted">Los cambios se guardan primero en esta aplicación y solo pasan a la web al pulsar «Publicar cambios».</p></div>
+      </section>
+
+      <section class="view" id="view-jornadas">
+        <div class="page-title"><div><small>PUNTUACIONES</small><h1>Jornadas</h1></div><button class="primary" data-save>Publicar cambios</button></div>
+        <div class="toolbar"><label>División<select id="matchDivision"><option value="1">Primera División</option><option value="2">Segunda División</option></select></label><label>Jornada<select id="matchdaySelect"></select></label></div>
+        <div class="notice">Introduce los puntos de todos los equipos. Los totales de Apertura, Clausura y General se recalculan automáticamente.</div>
+        <div class="score-editor" id="scoreEditor"></div>
+      </section>
+
+      <section class="view" id="view-equipos">
+        <div class="page-title"><div><small>CLUBES Y MANAGERS</small><h1>Equipos</h1></div><button class="primary" data-save>Publicar cambios</button></div>
+        <div class="toolbar"><label class="grow">Buscar<input id="teamSearch" type="search" placeholder="Equipo o manager"></label><label>División<select id="teamDivision"><option value="all">Todas</option><option value="1">Primera</option><option value="2">Segunda</option></select></label></div>
+        <div class="team-editor" id="teamEditor"></div>
+      </section>
+
+      <section class="view" id="view-rankings">
+        <div class="page-title"><div><small>PORTADA</small><h1>Rankings</h1></div><button class="primary" data-save>Publicar cambios</button></div>
+        <div class="tabs"><button class="active" data-ranking="thefts">Robos</button><button data-ranking="expensive">Más caros</button><button data-ranking="points">Más puntos</button></div>
+        <div id="rankingEditor"></div><button class="secondary add-row" id="addRankingRow">+ Añadir registro</button>
+      </section>
+
+      <section class="view" id="view-copas">
+        <div class="page-title"><div><small>ELIMINATORIAS</small><h1>Copas</h1></div><button class="primary" data-save>Publicar cambios</button></div>
+        <div class="toolbar"><label>Copa<select id="cupSelect"><option value="apertura">Copa Apertura</option><option value="clausura">Copa Clausura</option></select></label><label>Ronda<select id="stageSelect"></select></label></div>
+        <div class="notice">Puedes editar los marcadores y seleccionar el ganador. La estructura del cuadro se conserva.</div>
+        <div id="cupEditor" class="cup-editor"></div>
+      </section>
+
+      <section class="view" id="view-contenido">
+        <div class="page-title"><div><small>TEXTOS GENERALES</small><h1>Contenido</h1></div><button class="primary" data-save>Publicar cambios</button></div>
+        <div class="panel form-panel"><label>Nombre de la liga<input id="leagueInput"></label><label>Temporada<input id="seasonInput"></label><label>Mensaje de portada<textarea id="welcomeInput" rows="4"></textarea></label></div>
+        <div class="panel backup-panel"><div><small>SEGURIDAD</small><h3>Copia de seguridad</h3><p>Descarga todos los datos antes de hacer cambios importantes.</p></div><button class="secondary" id="downloadBackup">Descargar JSON</button><label class="secondary file-label">Restaurar JSON<input type="file" id="restoreBackup" accept="application/json"></label></div>
+      </section>
+
+      <section class="view" id="view-seguridad">
+        <div class="page-title"><div><small>CUENTA</small><h1>Seguridad</h1></div></div>
+        <div class="panel form-panel"><h3>Cambiar contraseña</h3><label>Nueva contraseña<input id="newPassword" type="password" minlength="8" autocomplete="new-password"></label><label>Repetir contraseña<input id="repeatPassword" type="password" minlength="8" autocomplete="new-password"></label><button class="primary" id="changePassword">Actualizar contraseña</button><p class="form-message" id="passwordMessage"></p></div>
+      </section>
+    </main>
+
+    <nav class="bottom-nav"><a href="#resumen" data-view="resumen" class="active"><i>◆</i><span>Inicio</span></a><a href="#jornadas" data-view="jornadas"><i>01</i><span>Jornadas</span></a><a href="#equipos" data-view="equipos"><i>02</i><span>Equipos</span></a><a href="#rankings" data-view="rankings"><i>03</i><span>Rankings</span></a><button id="moreButton"><i>•••</i><span>Más</span></button></nav>
+  </div>
+
+  <div class="login-screen" id="loginScreen">
+    <div class="login-card"><img src="../imagenes/liga/ronda_final_crest_512.png" alt="Ronda Final"><small>ÁREA PRIVADA</small><h1>RF Admin</h1><p>Entra con la contraseña de administrador de Ronda Final.</p><form id="loginForm"><label>Correo<input id="emailInput" type="email" value="rfbjoker@gmail.com" autocomplete="username"></label><label>Contraseña<input id="passwordInput" type="password" autocomplete="current-password" required></label><button class="primary" type="submit">Entrar</button><button class="text-button" type="button" id="recoverButton">He olvidado mi contraseña</button><p class="form-message" id="loginMessage"></p></form></div>
+  </div>
+  <div class="toast" id="toast" role="status"></div>
+  <div class="saving" id="saving" hidden><span></span><b>Publicando…</b></div>
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="../supabase-config.js"></script>
+  <script src="app.js?v=1"></script>
+</body>
+</html>
