@@ -1,0 +1,326 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#b80716">
+  <title>RONDA FINAL · Prueba móvil</title>
+  <link rel="icon" type="image/png" sizes="512x512" href="imagenes/liga/ronda_final_crest_512.png?v=20260909">
+  <link rel="apple-touch-icon" href="imagenes/liga/ronda_final_crest_512.png?v=20260909">
+  
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-title" content="Ronda Final">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700;800;900&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="badges.css">
+  <link rel="stylesheet" href="competitions.css?v=20260728-matchday-tables">
+  <link rel="stylesheet" href="cups.css?v=20261124-clausura-bracket">
+  <link rel="stylesheet" href="ranking-rf.css?v=20260802-matchday-bonuses">
+  <link rel="stylesheet" href="matchdays.css">
+  <link rel="stylesheet" href="rounds.css">
+  <link rel="stylesheet" href="score-list.css">
+  <link rel="stylesheet" href="home-rankings.css?v=20260908-summary-only">
+  <link rel="stylesheet" href="news.css?v=20260921-fixed-preview">
+  <link rel="stylesheet" href="player-rankings.css?v=20260917-theft-price-only">
+  <link rel="stylesheet" href="audit.css?v=20260908-club-ranking-audit">
+  <link rel="stylesheet" href="hero-compact.css">
+  <link rel="stylesheet" href="hero-final.css">
+  <link rel="stylesheet" href="graph-white.css">
+  <link rel="stylesheet" href="managers.css">
+  <link rel="stylesheet" href="field-markings.css">
+  <link rel="stylesheet" href="admin-refinements.css?v=20260731-mobile-save">
+  <link rel="stylesheet" href="admin-alternating.css">
+  <link rel="stylesheet" href="admin-strength.css?v=20260727">
+  <link rel="stylesheet" href="faq.css?v=20260728-compact-hero">
+  <link rel="stylesheet" href="badge-fit.css?v=20260802-ranking-columns">
+  <link rel="stylesheet" href="help.css?v=20260721-help-guide">
+  <link rel="stylesheet" href="divisions.css?v=20260922-division-filter">
+  <link rel="stylesheet" href="mobile-fixes.css?v=20260922-readable-mobile">
+  <link rel="stylesheet" href="pwa-public.css?v=1">
+  <link rel="stylesheet" href="home-epic.css?v=20260922-epic-home">
+  <style>.rf-mobile-home{display:none}
+@media(max-width:760px){
+#inicio .home-epic-hero{display:none}
+#inicio .rf-mobile-home{display:block;padding:18px 16px 0;background:#101014;color:#f6f5f7;font-family:Inter,sans-serif}
+.rf-mobile-home *{box-sizing:border-box;min-width:0}
+.rf-mobile-banner{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:20px 16px;border-radius:20px;background:linear-gradient(125deg,#65101c,#24151e);border:1px solid #81303c}
+.rf-mobile-banner img{width:64px;height:64px;object-fit:contain;flex:none}
+.rf-mobile-home small{font-size:10px;letter-spacing:.08em;font-weight:700;color:#e3b9be}
+.rf-mobile-banner h1{font:800 clamp(26px,7vw,34px)/1.1 Inter,sans-serif;margin:8px 0;color:white;overflow-wrap:anywhere}
+.rf-mobile-banner p{font-size:12px;line-height:1.5;margin:0;color:#e4d8dc}
+.rf-mobile-home h2{font:700 18px/1.3 Inter,sans-serif;color:#fff;margin:24px 0 12px}
+.rf-mobile-tiles{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.rf-mobile-tiles a,.rf-mobile-rank,.rf-mobile-teams{color:#fff;text-decoration:none;border:1px solid #36333c;background:#202027;border-radius:14px;padding:14px;display:flex;flex-direction:column;gap:8px;min-height:100px}
+.rf-mobile-tiles a:nth-child(2){border-top:3px solid #65a6d4}.rf-mobile-tiles a:first-child{border-top:3px solid #e34152}
+.rf-mobile-tiles strong,.rf-mobile-rank strong{font:700 16px/1.25 Inter,sans-serif;overflow-wrap:anywhere}
+.rf-mobile-tiles span{font-size:12px;color:#c7c2cc;margin-top:auto}
+.rf-mobile-rank,.rf-mobile-teams{min-height:48px;flex-direction:row;align-items:center;justify-content:space-between;margin-top:10px}
+.rf-mobile-rank{background:#30251a;border-color:#66502d}.rf-mobile-rank span{display:grid;gap:6px}.rf-mobile-rank small{color:#e4bd78}
+.rf-mobile-teams{font-size:14px;font-weight:600}
+#inicio .home-summary-only{padding:12px 16px 28px;background:#101014}
+#inicio .first-home-division,#inicio .second-home-division{padding:0;margin:0 0 22px;background:none;border:0;box-shadow:none}
+#inicio .first-home-division:before,#inicio .second-home-division:before{display:none}
+#inicio .first-home-division>header,#inicio .second-home-division>header{margin:8px 0 12px;padding-left:10px}
+#inicio .first-home-division>header h2,#inicio .second-home-division>header h2{font:700 20px/1.25 Inter,sans-serif}
+#inicio .home-round-rankings{display:grid;grid-template-columns:minmax(0,1fr);gap:12px;margin-bottom:12px}
+#inicio .home-ranking-card,#inicio .general-home-ranking{border-radius:14px;overflow:hidden;background:#202027;box-shadow:none}
+#inicio .home-ranking-title,#inicio .general-ranking-title{display:flex;flex-wrap:wrap;gap:8px;padding:14px;min-height:0;background:#28252e}
+#inicio .home-ranking-title>span{display:none}
+#inicio .home-ranking-title>div,#inicio .general-ranking-title>div{flex:1 1 130px;min-width:0}
+#inicio .home-ranking-title h3,#inicio .general-ranking-title h3{font:700 15px/1.3 Inter,sans-serif;color:white}
+#inicio .home-ranking-title a,#inicio .general-ranking-title a{display:block;font:600 10px/1.4 Inter,sans-serif;letter-spacing:0;padding:8px 0}
+#inicio .compact-standing-row{display:grid;grid-template-columns:22px 30px minmax(0,1fr) auto;gap:8px;min-height:52px;padding:10px;background:#202027;color:#fff;border-color:#36333c}
+#inicio .compact-name{font:600 13px/1.35 Inter,sans-serif;white-space:normal;overflow-wrap:anywhere}
+#inicio .compact-points{font:700 16px/1.3 Inter,sans-serif;color:#f2c57e;white-space:nowrap}
+#inicio .compact-points small{font-size:8px}
+#inicio .home-cups,#inicio .home-ranking-rf-callout,#inicio .home-competitions-heading{display:none}
+.public-bottom-nav{height:calc(62px + env(safe-area-inset-bottom));padding-bottom:env(safe-area-inset-bottom);background:#19191f}
+.public-bottom-nav a{font-size:10px;min-width:0}
+body{padding-bottom:calc(62px + env(safe-area-inset-bottom))}
+}
+</style>
+</head>
+<body>
+  <header class="site-header">
+    <a class="brand" href="#inicio" data-route="inicio" aria-label="Ir al inicio">
+      <img class="brand-mark" src="imagenes/liga/ronda_final_crest_512.png" alt="Escudo oficial de Ronda Final">
+      <span><strong id="brandName">RONDA FINAL</strong><small>FANTASY LEAGUE</small></span>
+    </a>
+    <button class="menu-toggle" id="menuToggle" aria-label="Abrir menú" aria-expanded="false">☰</button>
+    <nav class="nav" id="mainNav" aria-label="Navegación principal">
+      <a href="#inicio" data-route="inicio" class="active">Inicio</a>
+      <a href="#equipos" data-route="equipos">Equipos</a>
+      <a href="#copa-apertura" data-route="copa-apertura">Copa Apertura</a>
+      <a href="#copa-clausura" data-route="copa-clausura">Copa Clausura</a>
+      <a href="#sorteos" data-route="sorteos" id="drawNav" hidden>Sorteos</a>
+      <a href="#ranking-rf" data-route="ranking-rf">Ranking RF</a>
+      <a href="#faq" data-route="faq">FAQ</a>
+      <button class="public-install-button" id="publicInstall" type="button" hidden>INSTALAR APP</button>
+      <button class="admin-link" id="adminOpen" style="display:none"><span>●</span> Administrador</button>
+    </nav>
+  </header>
+  <nav class="division-shortcuts" aria-label="Ligas por división">
+    <div class="division-shortcut-group"><strong>PRIMERA DIVISIÓN</strong><a href="#apertura" data-route="apertura">Apertura</a><a href="#clausura" data-route="clausura">Clausura</a><a href="#liga-general" data-route="liga-general">Ronda Final</a></div>
+    <div class="division-shortcut-group"><strong>SEGUNDA DIVISIÓN</strong><a href="#segunda-apertura" data-route="segunda-apertura">Apertura</a><a href="#segunda-clausura" data-route="segunda-clausura">Clausura</a><a href="#segunda-general" data-route="segunda-general">Ronda Final</a></div>
+  </nav>
+
+  <main>
+    <section class="page active" id="inicio">
+<section class="rf-mobile-home" aria-label="Inicio móvil">
+  <div class="rf-mobile-banner"><div><small>FANTASY LEAGUE</small><h1>Ronda Final</h1><p>Tu competición, jornada a jornada.</p></div><img src="imagenes/liga/ronda_final_crest_512.png" alt="" width="72" height="72"></div>
+  <h2>Competiciones</h2>
+  <div class="rf-mobile-tiles">
+    <a href="#liga-general" data-route="liga-general"><small>01 · LIGA</small><strong>Primera</strong><span>Clasificación →</span></a>
+    <a href="#segunda-general" data-route="segunda-general"><small>02 · LIGA</small><strong>Segunda</strong><span>Clasificación →</span></a>
+    <a href="#copa-apertura" data-route="copa-apertura"><small>ELIMINATORIAS</small><strong>Copa Apertura</strong><span>Ver cuadro →</span></a>
+    <a href="#copa-clausura" data-route="copa-clausura"><small>ELIMINATORIAS</small><strong>Copa Clausura</strong><span>Ver cuadro →</span></a>
+  </div>
+  <a class="rf-mobile-rank" href="#ranking-rf" data-route="ranking-rf"><span><small>CLASIFICACIÓN GLOBAL</small><strong>Ranking RF</strong></span><b aria-hidden="true">→</b></a>
+  <a class="rf-mobile-teams" href="#equipos" data-route="equipos">Explorar equipos <span aria-hidden="true">→</span></a>
+  <h2>Así van las ligas</h2>
+</section>
+      <section class="home-epic-hero" aria-labelledby="homeEpicTitle">
+        <div class="home-epic-copy">
+          <p class="home-epic-kicker">FANTASY LEAGUE · TEMPORADA <span id="seasonText">2026 / 2027</span></p>
+          <h1 id="homeEpicTitle"><span>RONDA</span> FINAL</h1>
+          <p class="home-epic-intro" id="welcomeText">Cada jornada escribe una historia. Cada punto acerca a la gloria.</p>
+          <div class="home-epic-actions">
+            <a class="home-epic-primary" href="#equipos" data-route="equipos">CONOCE A LOS CLUBES</a>
+            <a class="home-epic-secondary" href="#ranking-rf" data-route="ranking-rf">EXPLORA EL RANKING RF</a>
+          </div>
+        </div>
+        <div class="home-epic-emblem" aria-hidden="true">
+          <i></i><i></i><i></i>
+          <img src="imagenes/liga/ronda_final_crest_512.png" alt="">
+          <strong>LA BATALLA POR LA GLORIA</strong>
+          <span>PRIMERA · SEGUNDA · COPAS</span>
+        </div>
+        <div class="home-epic-scroll" aria-hidden="true"><span></span>DESCUBRE LA TEMPORADA</div>
+      </section>
+      <section class="standings-section home-summary-only">
+        <section class="first-home-division">
+          <header><small>LA CATEGORÍA PRINCIPAL</small><h2>PRIMERA <em>DIVISIÓN</em></h2></header>
+        <div class="home-round-rankings">
+          <section class="home-ranking-card">
+            <header class="home-ranking-title"><span>01</span><div><small>PRIMERA VUELTA · TOP 5</small><h3>LIGA APERTURA</h3></div><a href="#apertura" data-route="apertura">VER COMPLETA →</a></header>
+            <div id="homeAperturaList"></div>
+          </section>
+          <section class="home-ranking-card">
+            <header class="home-ranking-title"><span>02</span><div><small>SEGUNDA VUELTA · TOP 5</small><h3>LIGA CLAUSURA</h3></div><a href="#clausura" data-route="clausura">VER COMPLETA →</a></header>
+            <div id="homeClausuraList"></div>
+          </section>
+        </div>
+        <section class="general-home-ranking">
+          <header class="general-ranking-title"><div><small>TEMPORADA COMPLETA · TOP 5</small><h3>LIGA RONDA FINAL</h3></div><a href="#liga-general" data-route="liga-general">VER COMPLETA →</a></header>
+          <div class="standings-card"><div id="homeGeneralList"></div></div>
+        </section>
+        </section>
+        <section class="second-home-division">
+          <header><small>LA NUEVA CATEGORÍA</small><h2>SEGUNDA <em>DIVISIÓN</em></h2></header>
+          <div class="home-round-rankings">
+            <section class="home-ranking-card"><header class="home-ranking-title"><span>01</span><div><small>PRIMERA VUELTA · TOP 5</small><h3>SEGUNDA · LIGA APERTURA</h3></div><a href="#segunda-apertura" data-route="segunda-apertura">VER COMPLETA →</a></header><div id="homeSecondAperturaList"></div></section>
+            <section class="home-ranking-card"><header class="home-ranking-title"><span>02</span><div><small>SEGUNDA VUELTA · TOP 5</small><h3>SEGUNDA · LIGA CLAUSURA</h3></div><a href="#segunda-clausura" data-route="segunda-clausura">VER COMPLETA →</a></header><div id="homeSecondClausuraList"></div></section>
+          </div>
+          <section class="general-home-ranking"><header class="general-ranking-title"><div><small>TEMPORADA COMPLETA · TOP 5</small><h3>SEGUNDA · LIGA RONDA FINAL</h3></div><a href="#segunda-general" data-route="segunda-general">VER COMPLETA →</a></header><div class="standings-card"><div id="homeSecondGeneralList"></div></div></section>
+          <a class="second-home-teams" href="#equipos" data-route="equipos">VER TODOS LOS EQUIPOS →</a>
+        </section>
+        <div class="home-competitions-heading">
+          <small>ELIMINATORIAS</small>
+          <strong>LAS DOS COPAS</strong>
+        </div>
+        <div class="home-cups">
+          <a class="home-cup-card" href="#copa-apertura" data-route="copa-apertura">
+            <span>01</span>
+            <div><small id="homeCupAperturaStage">RONDA PREVIA</small><h3>COPA APERTURA</h3><p id="homeCupAperturaStatus">Cuadro preparado para doce clubes.</p></div>
+            <b>VER CUADRO →</b>
+          </a>
+          <a class="home-cup-card clausura" href="#copa-clausura" data-route="copa-clausura">
+            <span>02</span>
+            <div><small id="homeCupClausuraStage">RONDA PREVIA</small><h3>COPA CLAUSURA</h3><p id="homeCupClausuraStatus">Cuadro preparado para doce clubes.</p></div>
+            <b>VER CUADRO →</b>
+          </a>
+        </div>
+        <a class="home-ranking-rf-callout" href="#ranking-rf" data-route="ranking-rf">
+          <span class="home-ranking-rf-mark">RF</span>
+          <span><small>LA HUELLA DE CADA CLUB</small><strong>RANKING RF</strong><em>Todos los puntos. Todos los títulos. Una clasificación histórica.</em></span>
+          <b>VER RANKING →</b>
+        </a>
+      </section>
+    </section>
+
+    <section class="page competition-page" id="apertura">
+      <div class="competition-hero"><div class="competition-logo"><img src="imagenes/liga/ronda_final_crest_512.png" alt="Logo oficial de Liga Apertura"><span>LIGA APERTURA</span></div><p class="eyebrow">PRIMERA VUELTA</p><h2>LIGA <em>APERTURA</em></h2><p>El primer gran desafío de la temporada. La clasificación recoge exclusivamente los puntos obtenidos durante la primera vuelta.</p></div>
+      <div class="standings-card competition-table"><div class="standings-top"><span>POSICIÓN Y CLUB</span><span>PUNTOS</span></div><div id="aperturaList"></div></div>
+      <section class="matchday-standings"><header><div><p class="eyebrow red">DETALLE DE LA COMPETICIÓN</p><h3>PUNTOS POR <span>JORNADA</span></h3></div><label>SELECCIONA JORNADA<select id="aperturaMatchdaySelect"></select></label></header><div class="standings-card"><div class="standings-top"><span>POSICIÓN Y CLUB</span><span>PUNTOS JORNADA</span></div><div id="aperturaMatchdayList"></div></div></section>
+    </section>
+
+    <section class="page competition-page" id="clausura">
+      <div class="competition-hero"><div class="competition-logo"><img src="imagenes/liga/ronda_final_crest_512.png" alt="Logo oficial de Liga Clausura"><span>LIGA CLAUSURA</span></div><p class="eyebrow">SEGUNDA VUELTA</p><h2>LIGA <em>CLAUSURA</em></h2><p>La segunda mitad del campeonato. Una nueva clasificación y otra oportunidad para conquistar un título.</p></div>
+      <div class="standings-card competition-table"><div class="standings-top"><span>POSICIÓN Y CLUB</span><span>PUNTOS</span></div><div id="clausuraList"></div></div>
+      <section class="matchday-standings"><header><div><p class="eyebrow red">DETALLE DE LA COMPETICIÓN</p><h3>PUNTOS POR <span>JORNADA</span></h3></div><label>SELECCIONA JORNADA<select id="clausuraMatchdaySelect"></select></label></header><div class="standings-card"><div class="standings-top"><span>POSICIÓN Y CLUB</span><span>PUNTOS JORNADA</span></div><div id="clausuraMatchdayList"></div></div></section>
+    </section>
+
+    <section class="page competition-page" id="liga-general">
+      <div class="competition-hero general"><div class="competition-logo"><img src="imagenes/liga/ronda_final_crest_512.png" alt="Logo oficial de Liga Ronda Final"><span>LIGA RONDA FINAL</span></div><p class="eyebrow">TEMPORADA COMPLETA</p><h2>LIGA <em>RONDA FINAL</em></h2><p>La clasificación definitiva de la temporada, con la puntuación global acumulada por todos los clubes.</p></div>
+      <div class="standings-card competition-table"><div class="standings-top"><span>POSICIÓN Y CLUB</span><span>PUNTOS</span></div><div id="generalList"></div></div><p class="movement-legend"><span class="legend-relegation">●</span> Las tres últimas plazas descenderán a Segunda División al finalizar la Liga Ronda Final.</p>
+    </section>
+
+    <section class="page competition-page" id="segunda-apertura"><div class="competition-hero"><div class="competition-logo"><img src="imagenes/liga/ronda_final_crest_512.png" alt="Logo de Liga Apertura"><span>SEGUNDA DIVISIÓN</span></div><p class="eyebrow">SEGUNDA DIVISIÓN</p><h2>SEGUNDA DIVISIÓN <em>· LIGA APERTURA</em></h2><p>Clasificación de los clubes de Segunda División.</p></div><div class="standings-card competition-table"><div class="standings-top"><span>POSICIÓN Y CLUB</span><span>PUNTOS</span></div><div id="secondAperturaList"></div></div><section class="matchday-standings"><header><div><p class="eyebrow red">DETALLE DE LA COMPETICIÓN</p><h3>PUNTOS POR <span>JORNADA</span></h3></div><label>SELECCIONA JORNADA<select id="secondAperturaMatchdaySelect"></select></label></header><div class="standings-card"><div class="standings-top"><span>POSICIÓN Y CLUB</span><span>PUNTOS JORNADA</span></div><div id="secondAperturaMatchdayList"></div></div></section></section>
+    <section class="page competition-page" id="segunda-clausura"><div class="competition-hero"><div class="competition-logo"><img src="imagenes/liga/ronda_final_crest_512.png" alt="Logo de Liga Clausura"><span>SEGUNDA DIVISIÓN</span></div><p class="eyebrow">SEGUNDA DIVISIÓN</p><h2>SEGUNDA DIVISIÓN <em>· LIGA CLAUSURA</em></h2><p>Clasificación de los clubes de Segunda División.</p></div><div class="standings-card competition-table"><div class="standings-top"><span>POSICIÓN Y CLUB</span><span>PUNTOS</span></div><div id="secondClausuraList"></div></div><section class="matchday-standings"><header><div><p class="eyebrow red">DETALLE DE LA COMPETICIÓN</p><h3>PUNTOS POR <span>JORNADA</span></h3></div><label>SELECCIONA JORNADA<select id="secondClausuraMatchdaySelect"></select></label></header><div class="standings-card"><div class="standings-top"><span>POSICIÓN Y CLUB</span><span>PUNTOS JORNADA</span></div><div id="secondClausuraMatchdayList"></div></div></section></section>
+    <section class="page competition-page" id="segunda-general"><div class="competition-hero"><div class="competition-logo"><img src="imagenes/liga/ronda_final_crest_512.png" alt="Logo de Liga Ronda Final"><span>SEGUNDA DIVISIÓN</span></div><p class="eyebrow">SEGUNDA DIVISIÓN</p><h2>SEGUNDA DIVISIÓN <em>· LIGA RONDA FINAL</em></h2><p>Clasificación de los clubes de Segunda División.</p></div><div class="standings-card competition-table"><div class="standings-top"><span>POSICIÓN Y CLUB</span><span>PUNTOS</span></div><div id="secondGeneralList"></div></div></section>
+
+    <section class="page cup-page" id="copa-apertura">
+      <div class="cup-hero"><div class="competition-logo"><img src="imagenes/liga/ronda_final_crest_512.png" alt="Logo oficial de Copa Apertura"><span>COPA APERTURA</span></div><p class="eyebrow">PRIMER TORNEO ELIMINATORIO</p><h2>COPA <em>APERTURA</em></h2><p>Doce clubes y seis eliminatorias a doble partido. Los seis ganadores y los dos mejores perdedores avanzan a cuartos.</p></div>
+      <div class="cup-format" data-cup="Copa Apertura"></div>
+    </section>
+
+    <section class="page cup-page" id="copa-clausura">
+      <div class="cup-hero clausura"><div class="competition-logo"><img src="imagenes/liga/ronda_final_crest_512.png" alt="Logo oficial de Copa Clausura"><span>COPA CLAUSURA</span></div><p class="eyebrow">SEGUNDO TORNEO ELIMINATORIO</p><h2>COPA <em>CLAUSURA</em></h2><p>18 equipos, una ronda previa y un sorteo abierto para el cuadro final.</p></div>
+      <div class="cup-format" data-cup="Copa Clausura"></div>
+    </section>
+
+    <section class="page ranking-page" id="ranking-rf">
+      <div class="ranking-hero"><p class="eyebrow">CLASIFICACIÓN HISTÓRICA GLOBAL</p><h2>RANKING <em>RF</em></h2><p>Cada punto, cada posición y cada eliminatoria dejan huella. El Ranking RF reúne el rendimiento de todos los campeonatos.</p></div>
+      <div class="ranking-layout"><section class="ranking-table-card"><div class="ranking-table-head"><span>POS. · CLUB</span><span>TOTAL</span><span>PARTICIPACIÓN</span><span>JORNADAS</span><span>BONUS LIGAS</span><span>COPAS</span></div><div id="rankingRfList"></div></section></div>
+    </section>
+
+    <section class="page draw-page" id="sorteos" hidden>
+      <div class="draw-hero"><p class="eyebrow">BOMBO OFICIAL · RONDA FINAL</p><h2 id="drawTitle">SORTEO OFICIAL</h2><p>Selección aleatoria sin repeticiones. Todos los equipos participantes tienen exactamente la misma probabilidad.</p></div>
+      <div class="draw-layout"><section class="draw-control"><h3>EQUIPOS EN EL BOMBO</h3><div class="draw-selection-tools"><span id="drawSelectionCount"></span><div><button type="button" data-draw-selection="all">SELECCIONAR TODOS</button><button type="button" data-draw-selection="none">NINGUNO</button></div></div><div id="drawTeams"></div><div class="draw-actions"><button class="button button-red" id="drawButton" type="button">REALIZAR SORTEO</button><button class="draw-reset" id="drawReset" type="button">REINICIAR</button></div><p>Elige los equipos de esta ronda. La selección debe ser par y se conservará para preparar el sorteo. Ambas acciones están protegidas por contraseña.</p></section><section class="draw-result"><div class="draw-result-head"><span>◆</span><div><small>RESULTADO CERTIFICADO</small><h3>ENFRENTAMIENTOS</h3></div></div><div class="draw-theater" id="drawTheater" hidden><div class="draw-drum"><i></i><i></i><i></i><i></i><i></i><i></i><span>RF</span></div><p id="drawStatus">PREPARANDO EL BOMBO</p><div class="draw-progress"><i id="drawProgress"></i></div><div class="draw-live"><strong id="drawLiveA">?</strong><b>VS</b><strong id="drawLiveB">?</strong></div></div><div id="drawPairs"></div><p id="drawTimestamp"></p></section></div>
+    </section>
+
+    <section class="page teams-page" id="equipos">
+      <div class="section-heading">
+        <div>
+          <p class="eyebrow red">LOS PROTAGONISTAS</p>
+          <h2>NUESTROS <em>EQUIPOS</em></h2>
+        </div>
+        <p>Todos los clubes de Primera y Segunda División. Busca un equipo y accede a su ficha.</p>
+      </div>
+      <div class="team-directory-controls"><label class="team-directory-search">BUSCAR EQUIPO<input id="teamsSearch" type="search" placeholder="Nombre del equipo o manager" autocomplete="off"></label><label>DIVISIÓN<select id="teamsDivision"><option value="all">Todas las divisiones</option><option value="1">Primera División</option><option value="2">Segunda División</option></select></label><label>ORDENAR POR<select id="teamsSort"><option value="asc">Nombre: A → Z</option><option value="desc">Nombre: Z → A</option></select></label></div><p class="team-directory-count" id="teamsCount" role="status"></p><div class="teams-grid" id="teamsGrid"></div><p class="division-empty" id="teamsEmpty" hidden>No hay equipos que coincidan con los filtros.</p>
+    </section>
+
+    <section class="page club-page" id="club">
+      <button class="back-button" data-route="equipos">← Volver a equipos</button>
+      <div class="club-hero">
+        <div class="club-crest" id="clubCrest">E1</div>
+        <div class="club-identity"><p class="eyebrow">FICHA DEL CLUB</p><h2 id="clubName">EQUIPO 1</h2><p class="club-manager">MANAGER · <strong id="clubManager">Por asignar</strong></p><p id="clubMotto">La historia está a punto de escribirse.</p></div>
+        <aside class="club-badges"><p class="badges-label">INSIGNIAS DEL CLUB</p><div class="badges-list" id="clubBadges"></div></aside>
+      </div>
+      <section class="matchdays-section">
+        <div class="matchdays-heading"><div><p class="eyebrow red">RENDIMIENTO</p><h3>PUNTOS POR <span>JORNADA</span></h3></div><div class="matchdays-total"><small>TOTAL ACUMULADO</small><strong id="matchdaysTotal">0</strong><span>PTS</span></div></div>
+        <div class="chart-card white-chart"><div class="chart-scale" id="chartScale"></div><div class="columns-chart" id="matchdaysChart"></div></div>
+        <div class="rounds-columns">
+          <div class="round-block"><div class="round-title"><span>01</span><div><small>PRIMERA VUELTA</small><strong>LIGA APERTURA</strong></div></div><div class="round-list" id="aperturaMatchdays"></div></div>
+          <div class="round-block"><div class="round-title"><span>02</span><div><small>SEGUNDA VUELTA</small><strong>LIGA CLAUSURA</strong></div></div><div class="round-list" id="clausuraMatchdays"></div></div>
+        </div>
+      </section>
+      <section class="ranking-audit-section" id="clubRankingAudit" aria-label="Auditoría de puntos del Ranking RF"></section>
+    </section>
+    <section class="page faq-page" id="faq">
+      <header class="faq-hero"><p class="eyebrow">AYUDA · RONDA FINAL</p><h2>PREGUNTAS<br><em>FRECUENTES</em></h2><p>Respuestas claras sobre puntuaciones, clasificaciones y competiciones.</p></header>
+      <div class="faq-content"><div class="faq-list"><details class="faq-item"><summary><span>01</span><strong>¿Cómo se ganan los PR del Ranking RF?</strong><i>＋</i></summary><div class="faq-answer"><p>Los puntos por jornada de Liga Ronda Final no se vuelven a sumar, porque ya están incluidos en Apertura y Clausura. Su bonificación final por clasificación sí cuenta en el Ranking RF.</p><ul><li><strong>+1 PR</strong> · Por cada punto ganado en Liga Apertura y Liga Clausura, actualizado jornada a jornada</li><li><strong>+20 / −5 PR</strong> · Para el primero y el último de cada jornada de Primera División; no se aplica en Segunda</li><li><strong>600 / 400 / 300</strong> · Top 3 de Apertura y Clausura; después, −25 por posición al finalizar</li><li><strong>1200 / 800 / 600</strong> · Top 3 de Liga Ronda Final; después, −50 por posición al finalizar</li><li><strong>300 / 200 / 150</strong> · Top 3 de Apertura y Clausura de Segunda; después, −15 por posición al finalizar</li><li><strong>600 / 400 / 300</strong> · Top 3 de Liga Ronda Final de Segunda; después, −25 por posición al finalizar</li><li><strong>+50 PR</strong> · Por cada pase de ronda en Copa, incluidos los dos mejores perdedores de la primera ronda</li><li><strong>+600 / +200 PR</strong> · Premio adicional al campeón y al finalista de cada Copa, respectivamente</li></ul></div></details><div id="faqList"></div></div></div>
+    </section>
+  </main>
+
+  <div class="modal" id="adminModal" aria-hidden="true" role="dialog" aria-modal="true" aria-labelledby="adminTitle">
+    <div class="modal-card">
+      <button class="modal-close" id="adminClose" aria-label="Cerrar">×</button>
+      <div id="loginView">
+        <span class="lock-icon">◆</span>
+        <p class="eyebrow red">ÁREA PRIVADA</p>
+        <h2 id="adminTitle">ACCESO ADMINISTRADOR</h2>
+        <p class="muted">Acceso exclusivo para <strong>rfbjoker@gmail.com</strong>.</p>
+        <form id="loginForm">
+          <label for="password">Contraseña</label>
+          <input id="password" type="password" autocomplete="current-password" placeholder="••••••••" required>
+          <p class="form-error" id="loginError" role="alert"></p>
+          <button class="button button-red" type="submit">ENTRAR</button>
+        </form>
+        <button class="text-button" id="recoverAdminPassword" type="button">He olvidado mi contraseña</button>
+        <button class="text-button" id="createAdminAccount" type="button">Crear mi cuenta de administrador</button>
+        <p class="demo-note" id="authHelp">La primera vez, escribe la contraseña que quieras utilizar y pulsa «Crear mi cuenta».</p>
+        <a class="button button-red" href="admin-app/" style="display:block;margin-top:14px;text-align:center;text-decoration:none">ABRIR NUEVA ADMINISTRACIÓN MÓVIL</a>
+      </div>
+      <div id="editorView" hidden>
+        <p class="eyebrow red">PANEL DE CONTROL</p>
+        <h2>ADMINISTRACIÓN</h2>
+        <form id="editorForm">
+          <nav class="admin-module-nav" aria-label="Secciones de administración">
+            <button type="button" class="active" data-admin-module="general">GENERAL</button>
+            <button type="button" data-admin-module="clubs">CLUBES</button>
+            <button type="button" data-admin-module="players">JUGADORES</button>
+            <button type="button" data-admin-module="competitions">COMPETICIONES</button>
+            <button type="button" data-admin-module="news">NOTICIAS</button>
+            <button type="button" data-admin-module="faq">FAQ</button>
+          </nav>
+          <div class="admin-module active" data-admin-panel="general">
+            <div class="admin-module-heading"><small>CONFIGURACIÓN</small><h3>Datos generales de la liga</h3><p>Identidad, temporada, cierres oficiales y acceso a sorteos.</p></div>
+            <div class="form-row"><label>Nombre de la liga<input id="editLeague" maxlength="24"></label><label>Temporada<input id="editSeason" maxlength="12"></label></div>
+            <label>Texto de bienvenida<textarea id="editWelcome" rows="3" maxlength="180"></textarea></label>
+            <fieldset class="league-status-editor"><legend>Cierre oficial para Ranking RF</legend><label><input id="completedApertura" type="checkbox"> Liga Apertura finalizada</label><label><input id="completedClausura" type="checkbox"> Liga Clausura finalizada</label><label><input id="completedGeneral" type="checkbox"> Liga Ronda Final de Primera finalizada</label><label><input id="completedSecondApertura" type="checkbox"> Liga Apertura de Segunda finalizada</label><label><input id="completedSecondClausura" type="checkbox"> Liga Clausura de Segunda finalizada</label><label><input id="completedSecondGeneral" type="checkbox"> Liga Ronda Final de Segunda finalizada</label><p>Estas casillas activan únicamente la bonificación final por posición. Los puntos por jornada de Liga Ronda Final no se vuelven a sumar.</p></fieldset>
+            <fieldset class="league-status-editor"><legend>Página de sorteos</legend><label><input id="drawEnabled" type="checkbox"> Habilitar la página de sorteos</label><label>Título del sorteo<input id="drawAdminTitle" maxlength="60" value="Sorteo oficial"></label><p>Al desactivarla desaparecerá del menú público sin borrar el último resultado.</p></fieldset>
+          </div>
+          <section class="admin-module" data-admin-panel="clubs"><div class="admin-module-heading"><small>GESTIÓN INDIVIDUAL</small><h3>Administración de clubes</h3><p>Edita los clubes de Primera y añade los de Segunda División.</p></div><label class="admin-club-picker">Club que quieres administrar<select id="adminClubSelect"></select></label><button type="button" id="addSecondClub" class="division-add-club">＋ AÑADIR CLUB DE SEGUNDA DIVISIÓN</button><button type="button" id="retireClub" class="text-button">Retirar equipo</button><p id="retireClubStatus" role="status"></p><div class="team-inputs" id="teamInputs"></div></section>
+          <section class="admin-module" data-admin-panel="players"><div class="admin-module-heading"><small>PORTADA</small><h3>Rankings de jugadores</h3><p>Añade únicamente los datos que quieras mostrar. Cada ranking funciona de forma independiente.</p></div><div id="playersAdmin"></div></section>
+          <section class="admin-module cup-admin-section" data-admin-panel="competitions"><div class="admin-module-heading"><small>TORNEOS</small><h3>Administración de competiciones</h3><p>Edita cruces, resultados y clasificados sin mezclarlo con los datos de los clubes.</p></div><div id="cupAdminEditors"></div></section>
+          <section class="admin-module" data-admin-panel="news"><div class="admin-module-heading"><small>PORTADA</small><h3>Noticias de Ronda Final</h3><p>Publica hasta cuatro noticias con imagen, titular y un texto breve. Las imágenes se comprimen automáticamente.</p></div><div id="newsAdmin"></div></section>
+          <section class="admin-module" data-admin-panel="faq"><div class="admin-module-heading"><small>AYUDA PÚBLICA</small><h3>Preguntas frecuentes</h3><p>Añade, edita, ordena o elimina las preguntas y explicaciones que aparecerán en la pestaña FAQ.</p></div><div id="faqAdmin"></div></section>
+          <div class="admin-save-bar"><button class="button button-red" type="submit">GUARDAR CAMBIOS</button><button class="text-button" id="changePassword" type="button">Cambiar contraseña</button><p class="save-message" id="saveMessage"></p></div>
+        </form>
+      </div>
+    </div>
+  </div>
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="supabase-config.js"></script>
+  <link rel="stylesheet" href="draw.css?v=20260731-team-selection">
+  <script src="app.js?v=20261124-no-ascensos"></script>
+  <script src="supabase-sync.js?v=20261221-recovery3"></script>
+  <nav class="public-bottom-nav" aria-label="Navegación móvil"><a href="#inicio" data-route="inicio" class="active"><i>◆</i><span>Inicio</span></a><a href="#liga-general" data-route="liga-general"><i>01</i><span>Primera</span></a><a href="#segunda-general" data-route="segunda-general"><i>02</i><span>Segunda</span></a><a href="#copa-apertura" data-route="copa-apertura"><i>03</i><span>Copas</span></a><a href="#ranking-rf" data-route="ranking-rf"><i>RF</i><span>Ranking</span></a></nav>
+  <aside class="public-install-notice" id="publicInstallNotice" hidden><button id="publicInstallClose" type="button" aria-label="Cerrar">×</button><p>Instala Ronda Final para consultarla como una aplicación.</p></aside>
+  
+</body>
+</html>
