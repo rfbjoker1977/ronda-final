@@ -1,5 +1,7 @@
+const recoveryRequested=new URLSearchParams(location.search).get('recovery')==='1'||location.hash.includes('type=recovery')||location.hash==='#seguridad';
 const sb=window.supabase.createClient(SUPABASE_URL,SUPABASE_PUBLISHABLE_KEY);
-const $=(s,r=document)=>r.querySelector(s), $$=(s,r=document)=>[...r.querySelectorAll(s)];
+const $=(s,r=document)=>r.querySelector(s), $=(s,r=document)=>[...r.querySelectorAll(s)];
+const validViews=new Set(['resumen','jornadas','equipos','rankings','copas','contenido','seguridad']);
 let state=null, updatedAt=null, dirty=false, deferredInstall=null, currentRanking="thefts";
 const stages={preliminary:"Ronda previa",roundOf16:"Octavos",quarterfinals:"Cuartos",semifinals:"Semifinales",final:"Final"};
 const esc=s=>String(s??"").replace(/[&<>'"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;","'":"&#39;",'"':"&quot;"}[c]));
@@ -9,14 +11,15 @@ const authMessage=error=>error?.message==="Invalid login credentials"?"La contra
 
 function toast(message,error=false){const el=$("#toast");el.textContent=message;el.className=`toast show${error?' error':''}`;clearTimeout(el.t);el.t=setTimeout(()=>el.className="toast",3200)}
 function markDirty(){dirty=true;$("#syncState").textContent="Cambios sin publicar";$("#syncState").classList.remove("online")}
-function view(name){$$('.view').forEach(x=>x.classList.toggle('active',x.id===`view-${name}`));$$('[data-view]').forEach(x=>x.classList.toggle('active',x.dataset.view===name));location.hash=name;window.scrollTo({top:0,behavior:'smooth'});renderView(name)}
+function view(name){name=validViews.has(name)?name:'resumen';$('.view').forEach(x=>x.classList.toggle('active',x.id===`view-${name}`));$('[data-view]').forEach(x=>x.classList.toggle('active',x.dataset.view===name));history.replaceState(null,'',`${location.pathname}${location.search}#${name}`);window.scrollTo({top:0,behavior:'smooth'});renderView(name)}
 function renderView(name){if(!state)return;if(name==='resumen')renderSummary();if(name==='jornadas')renderScores();if(name==='equipos')renderTeams();if(name==='rankings')renderRankings();if(name==='copas')renderCup();if(name==='contenido')renderContent()}
 function totals(c){const m=c.matchdays||[];c.pointsApertura=m.slice(0,19).reduce((a,b)=>a+(Number(b)||0),0);c.pointsClausura=m.slice(19,38).reduce((a,b)=>a+(Number(b)||0),0);c.pointsGeneral=c.pointsApertura+c.pointsClausura}
 
-async function loadState(){
+async function loadState(targetView){
   const {data,error}=await sb.from('league_state').select('data,updated_at').eq('id','main').single();
   if(error)throw error;state=structuredClone(data.data);updatedAt=data.updated_at;state.homeRankings ||= {thefts:[],expensive:[],points:[]};state.clubs.forEach(totals);dirty=false;
-  $("#syncState").textContent="Conectado";$("#syncState").classList.add("online");$("#logoutButton").hidden=false;view(location.hash.slice(1)||'resumen');
+  const requested=targetView||(validViews.has(location.hash.slice(1))?location.hash.slice(1):'resumen');
+  $("#syncState").textContent="Conectado";$("#syncState").classList.add("online");$("#logoutButton").hidden=false;view(requested);
 }
 async function saveState(){
   if(!state)return;$("#saving").hidden=false;
@@ -61,10 +64,12 @@ $$('[data-ranking]').forEach(x=>x.onclick=()=>{$$('[data-ranking]').forEach(b=>b
 ['leagueInput','seasonInput','welcomeInput'].forEach(id=>$("#"+id).onchange=e=>{state[{leagueInput:'league',seasonInput:'season',welcomeInput:'welcome'}[id]]=e.target.value;markDirty()});$("#downloadBackup").onclick=downloadBackup;
 $("#restoreBackup").onchange=async e=>{try{const json=JSON.parse(await e.target.files[0].text());const candidate=json.data||json;if(!candidate.clubs||!candidate.cups)throw new Error('El archivo no parece una copia válida.');state=candidate;state.clubs.forEach(totals);markDirty();renderView(location.hash.slice(1)||'resumen');toast('Copia cargada. Pulsa publicar para aplicarla.')}catch(err){toast(err.message,true)}e.target.value=''};
 $("#loginForm").onsubmit=async e=>{e.preventDefault();$("#loginMessage").textContent='Entrando…';const {error}=await sb.auth.signInWithPassword({email:$("#emailInput").value.trim(),password:$("#passwordInput").value});if(error){$("#loginMessage").textContent=authMessage(error);return}$("#loginScreen").hidden=true;await loadState()};
-$("#recoverButton").onclick=async()=>{const recoveryUrl=location.origin+location.pathname+'#seguridad';const {error}=await sb.auth.resetPasswordForEmail($("#emailInput").value.trim(),{redirectTo:recoveryUrl});$("#loginMessage").textContent=error?authMessage(error):'Correo enviado. El enlace abrirá la pantalla para crear la nueva contraseña.'};
+$("#recoverButton").onclick=async()=>{const recoveryUrl=location.origin+location.pathname+'?recovery=1';const {error}=await sb.auth.resetPasswordForEmail($("#emailInput").value.trim(),{redirectTo:recoveryUrl});$("#loginMessage").textContent=error?authMessage(error):'Correo enviado. Abre el enlace más reciente para crear la nueva contraseña.'};
 $("#logoutButton").onclick=async()=>{if(dirty&&!confirm('Hay cambios sin publicar. ¿Salir de todos modos?'))return;await sb.auth.signOut();location.reload()};
 $("#changePassword").onclick=async()=>{const a=$("#newPassword").value,b=$("#repeatPassword").value;if(a.length<8||a!==b){$("#passwordMessage").textContent='Las contraseñas deben coincidir y tener al menos 8 caracteres.';return}const {error}=await sb.auth.updateUser({password:a});$("#passwordMessage").textContent=error?authMessage(error):'Contraseña actualizada correctamente. Ya puedes usarla en RF Admin.'};
 $("#moreButton").onclick=()=>view('contenido');
 window.addEventListener('beforeinstallprompt',e=>{e.preventDefault();deferredInstall=e;$("#installButton").hidden=false});$("#installButton").onclick=async()=>{if(deferredInstall){deferredInstall.prompt();await deferredInstall.userChoice;deferredInstall=null;$("#installButton").hidden=true}else toast('En iPhone: Compartir → Añadir a pantalla de inicio')};
 window.addEventListener('beforeunload',e=>{if(dirty){e.preventDefault();e.returnValue=''}});if('serviceWorker'in navigator)navigator.serviceWorker.register('sw.js');
-sb.auth.getSession().then(async({data})=>{if(data.session){$("#loginScreen").hidden=true;try{await loadState()}catch(e){toast(e.message,true)}}});sb.auth.onAuthStateChange((event,session)=>{if(event==='PASSWORD_RECOVERY'&&session){$("#loginScreen").hidden=true;loadState().then(()=>view('seguridad'))}});
+async function openSession(targetView){try{await loadState(targetView);$("#loginScreen").hidden=true}catch(e){$("#loginScreen").hidden=false;$("#loginMessage").textContent=authMessage(e);toast(authMessage(e),true)}}
+sb.auth.getSession().then(({data})=>{if(data.session)setTimeout(()=>openSession(recoveryRequested?'seguridad':undefined),0)});
+sb.auth.onAuthStateChange((event,session)=>{if(event==='PASSWORD_RECOVERY'&&session)setTimeout(()=>openSession('seguridad'),0)});
