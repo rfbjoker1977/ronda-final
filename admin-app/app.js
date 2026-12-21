@@ -7,7 +7,7 @@ const stages={preliminary:"Ronda previa",roundOf16:"Octavos",quarterfinals:"Cuar
 const esc=s=>String(s??"").replace(/[&<>'"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;","'":"&#39;",'"':"&quot;"}[c]));
 const clubName=id=>state?.clubs?.[id]?.name||"Sin equipo";
 const clubOptions=(selected,free=false)=>`${free?'<option value="">Agente libre</option>':''}${state.clubs.map((c,i)=>`<option value="${i}" ${Number(selected)===i?'selected':''}>${esc(c.name)}</option>`).join("")}`;
-const authMessage=error=>error?.message==="Invalid login credentials"?"La contraseña no es correcta. Si la has olvidado, solicita un nuevo enlace y crea otra desde la pantalla Seguridad.":(error?.message||"No se pudo completar la operación.");
+const authMessage=error=>{const message=(error?.message||"").toLowerCase();if(message.includes("email rate limit"))return "Has solicitado varios correos seguidos. Usa el último que ya hayas recibido o espera una hora antes de pedir otro.";if(error?.message==="Invalid login credentials")return "La contraseña no es correcta. Si la has olvidado, solicita un nuevo enlace y crea otra desde la pantalla Seguridad.";return error?.message||"No se pudo completar la operación."};
 
 function toast(message,error=false){const el=$("#toast");el.textContent=message;el.className=`toast show${error?' error':''}`;clearTimeout(el.t);el.t=setTimeout(()=>el.className="toast",3200)}
 function markDirty(){dirty=true;$("#syncState").textContent="Cambios sin publicar";$("#syncState").classList.remove("online")}
