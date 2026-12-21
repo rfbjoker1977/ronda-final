@@ -1,4 +1,4 @@
-const CACHE='rf-admin-v1';
+const CACHE='rf-admin-v2';
 const SHELL=['./','./index.html','./styles.css','./app.js','./manifest.webmanifest','../supabase-config.js','../imagenes/liga/ronda_final_crest_512.png'];
 self.addEventListener('install',event=>event.waitUntil(caches.open(CACHE).then(cache=>cache.addAll(SHELL)).then(()=>self.skipWaiting())));
 self.addEventListener('activate',event=>event.waitUntil(caches.keys().then(keys=>Promise.all(keys.filter(k=>k!==CACHE).map(k=>caches.delete(k)))).then(()=>self.clients.claim())));
