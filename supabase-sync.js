@@ -16,7 +16,7 @@ async function remoteSignup(password){
   if(error)throw error;
   return authData;
 }
-function adminRecoveryUrl(){return new URL("admin-app/#seguridad",location.origin+location.pathname).href}
+function adminRecoveryUrl(){return new URL("admin-app/?recovery=1",location.origin+location.pathname).href}
 async function remoteRecoverPassword(){
   const {error}=await supabaseClient.auth.resetPasswordForEmail(ADMIN_EMAIL,{redirectTo:adminRecoveryUrl()});
   if(error)throw error;
