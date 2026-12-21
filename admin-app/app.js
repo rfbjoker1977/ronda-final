@@ -1,6 +1,6 @@
 const recoveryRequested=new URLSearchParams(location.search).get('recovery')==='1'||location.hash.includes('type=recovery')||location.hash==='#seguridad';
 const sb=window.supabase.createClient(SUPABASE_URL,SUPABASE_PUBLISHABLE_KEY);
-const $=(s,r=document)=>r.querySelector(s), $=(s,r=document)=>[...r.querySelectorAll(s)];
+const $=(s,r=document)=>r.querySelector(s), $$=(s,r=document)=>[...r.querySelectorAll(s)];
 const validViews=new Set(['resumen','jornadas','equipos','rankings','copas','contenido','seguridad']);
 let state=null, updatedAt=null, dirty=false, deferredInstall=null, currentRanking="thefts";
 const stages={preliminary:"Ronda previa",roundOf16:"Octavos",quarterfinals:"Cuartos",semifinals:"Semifinales",final:"Final"};
