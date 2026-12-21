@@ -1,0 +1,14 @@
+{
+  "name":"Ronda Final Fantasy League",
+  "short_name":"Ronda Final",
+  "description":"Clasificaciones, equipos, copas y Ranking RF de Ronda Final",
+  "start_url":"./#inicio",
+  "scope":"./",
+  "display":"standalone",
+  "orientation":"any",
+  "background_color":"#0d090a",
+  "theme_color":"#b80716",
+  "icons":[
+    {"src":"imagenes/liga/ronda_final_crest_512.png","sizes":"512x512","type":"image/png","purpose":"any maskable"}
+  ]
+}
