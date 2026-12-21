@@ -5,6 +5,7 @@ const stages={preliminary:"Ronda previa",roundOf16:"Octavos",quarterfinals:"Cuar
 const esc=s=>String(s??"").replace(/[&<>'"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;","'":"&#39;",'"':"&quot;"}[c]));
 const clubName=id=>state?.clubs?.[id]?.name||"Sin equipo";
 const clubOptions=(selected,free=false)=>`${free?'<option value="">Agente libre</option>':''}${state.clubs.map((c,i)=>`<option value="${i}" ${Number(selected)===i?'selected':''}>${esc(c.name)}</option>`).join("")}`;
+const authMessage=error=>error?.message==="Invalid login credentials"?"La contraseña no es correcta. Si la has olvidado, solicita un nuevo enlace y crea otra desde la pantalla Seguridad.":(error?.message||"No se pudo completar la operación.");
 
 function toast(message,error=false){const el=$("#toast");el.textContent=message;el.className=`toast show${error?' error':''}`;clearTimeout(el.t);el.t=setTimeout(()=>el.className="toast",3200)}
 function markDirty(){dirty=true;$("#syncState").textContent="Cambios sin publicar";$("#syncState").classList.remove("online")}
@@ -15,7 +16,7 @@ function totals(c){const m=c.matchdays||[];c.pointsApertura=m.slice(0,19).reduce
 async function loadState(){
   const {data,error}=await sb.from('league_state').select('data,updated_at').eq('id','main').single();
   if(error)throw error;state=structuredClone(data.data);updatedAt=data.updated_at;state.homeRankings ||= {thefts:[],expensive:[],points:[]};state.clubs.forEach(totals);dirty=false;
-  $("#syncState").textContent="Conectado";$("#syncState").classList.add("online");$("#logoutButton").hidden=false;renderView(location.hash.slice(1)||'resumen');
+  $("#syncState").textContent="Conectado";$("#syncState").classList.add("online");$("#logoutButton").hidden=false;view(location.hash.slice(1)||'resumen');
 }
 async function saveState(){
   if(!state)return;$("#saving").hidden=false;
@@ -59,10 +60,10 @@ $$('[data-view]').forEach(x=>x.onclick=e=>{e.preventDefault();view(x.dataset.vie
 $$('[data-ranking]').forEach(x=>x.onclick=()=>{$$('[data-ranking]').forEach(b=>b.classList.remove('active'));x.classList.add('active');currentRanking=x.dataset.ranking;renderRankings()});$("#addRankingRow").onclick=addRanking;$("#cupSelect").onchange=renderCup;$("#stageSelect").onchange=renderCup;
 ['leagueInput','seasonInput','welcomeInput'].forEach(id=>$("#"+id).onchange=e=>{state[{leagueInput:'league',seasonInput:'season',welcomeInput:'welcome'}[id]]=e.target.value;markDirty()});$("#downloadBackup").onclick=downloadBackup;
 $("#restoreBackup").onchange=async e=>{try{const json=JSON.parse(await e.target.files[0].text());const candidate=json.data||json;if(!candidate.clubs||!candidate.cups)throw new Error('El archivo no parece una copia válida.');state=candidate;state.clubs.forEach(totals);markDirty();renderView(location.hash.slice(1)||'resumen');toast('Copia cargada. Pulsa publicar para aplicarla.')}catch(err){toast(err.message,true)}e.target.value=''};
-$("#loginForm").onsubmit=async e=>{e.preventDefault();$("#loginMessage").textContent='Entrando…';const {error}=await sb.auth.signInWithPassword({email:$("#emailInput").value.trim(),password:$("#passwordInput").value});if(error){$("#loginMessage").textContent=error.message;return}$("#loginScreen").hidden=true;await loadState()};
-$("#recoverButton").onclick=async()=>{const {error}=await sb.auth.resetPasswordForEmail($("#emailInput").value.trim(),{redirectTo:location.href.split('#')[0]+'#seguridad'});$("#loginMessage").textContent=error?error.message:'Correo enviado. Abre el enlace y vuelve a esta aplicación.'};
+$("#loginForm").onsubmit=async e=>{e.preventDefault();$("#loginMessage").textContent='Entrando…';const {error}=await sb.auth.signInWithPassword({email:$("#emailInput").value.trim(),password:$("#passwordInput").value});if(error){$("#loginMessage").textContent=authMessage(error);return}$("#loginScreen").hidden=true;await loadState()};
+$("#recoverButton").onclick=async()=>{const recoveryUrl=location.origin+location.pathname+'#seguridad';const {error}=await sb.auth.resetPasswordForEmail($("#emailInput").value.trim(),{redirectTo:recoveryUrl});$("#loginMessage").textContent=error?authMessage(error):'Correo enviado. El enlace abrirá la pantalla para crear la nueva contraseña.'};
 $("#logoutButton").onclick=async()=>{if(dirty&&!confirm('Hay cambios sin publicar. ¿Salir de todos modos?'))return;await sb.auth.signOut();location.reload()};
-$("#changePassword").onclick=async()=>{const a=$("#newPassword").value,b=$("#repeatPassword").value;if(a.length<8||a!==b){$("#passwordMessage").textContent='Las contraseñas deben coincidir y tener al menos 8 caracteres.';return}const {error}=await sb.auth.updateUser({password:a});$("#passwordMessage").textContent=error?error.message:'Contraseña actualizada correctamente.'};
+$("#changePassword").onclick=async()=>{const a=$("#newPassword").value,b=$("#repeatPassword").value;if(a.length<8||a!==b){$("#passwordMessage").textContent='Las contraseñas deben coincidir y tener al menos 8 caracteres.';return}const {error}=await sb.auth.updateUser({password:a});$("#passwordMessage").textContent=error?authMessage(error):'Contraseña actualizada correctamente. Ya puedes usarla en RF Admin.'};
 $("#moreButton").onclick=()=>view('contenido');
 window.addEventListener('beforeinstallprompt',e=>{e.preventDefault();deferredInstall=e;$("#installButton").hidden=false});$("#installButton").onclick=async()=>{if(deferredInstall){deferredInstall.prompt();await deferredInstall.userChoice;deferredInstall=null;$("#installButton").hidden=true}else toast('En iPhone: Compartir → Añadir a pantalla de inicio')};
 window.addEventListener('beforeunload',e=>{if(dirty){e.preventDefault();e.returnValue=''}});if('serviceWorker'in navigator)navigator.serviceWorker.register('sw.js');

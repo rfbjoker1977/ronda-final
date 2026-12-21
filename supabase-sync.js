@@ -16,8 +16,9 @@ async function remoteSignup(password){
   if(error)throw error;
   return authData;
 }
+function adminRecoveryUrl(){return new URL("admin-app/#seguridad",location.origin+location.pathname).href}
 async function remoteRecoverPassword(){
-  const {error}=await supabaseClient.auth.resetPasswordForEmail(ADMIN_EMAIL,{redirectTo:location.origin+location.pathname});
+  const {error}=await supabaseClient.auth.resetPasswordForEmail(ADMIN_EMAIL,{redirectTo:adminRecoveryUrl()});
   if(error)throw error;
 }
 async function remoteSave(nextData=data){
@@ -60,6 +61,9 @@ document.getElementById("recoverAdminPassword").addEventListener("click",async()
 });
 
 supabaseClient.auth.getSession().then(({data:sessionData})=>{if(sessionData.session)window.enterAdmin?.()});
-supabaseClient.auth.onAuthStateChange((event,session)=>{if(session&&(event==="PASSWORD_RECOVERY"||event==="SIGNED_IN"))setTimeout(()=>window.enterAdmin?.(),0)});
+supabaseClient.auth.onAuthStateChange((event,session)=>{
+  if(session&&event==="PASSWORD_RECOVERY"){setTimeout(()=>location.replace(adminRecoveryUrl()),0);return}
+  if(session&&event==="SIGNED_IN")setTimeout(()=>window.enterAdmin?.(),0)
+});
 
 initializeRemoteData();
