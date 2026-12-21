@@ -11,7 +11,7 @@ const authMessage=error=>{const message=(error?.message||"").toLowerCase();if(me
 
 function toast(message,error=false){const el=$("#toast");el.textContent=message;el.className=`toast show${error?' error':''}`;clearTimeout(el.t);el.t=setTimeout(()=>el.className="toast",3200)}
 function markDirty(){dirty=true;$("#syncState").textContent="Cambios sin publicar";$("#syncState").classList.remove("online")}
-function view(name){name=validViews.has(name)?name:'resumen';$('.view').forEach(x=>x.classList.toggle('active',x.id===`view-${name}`));$('[data-view]').forEach(x=>x.classList.toggle('active',x.dataset.view===name));history.replaceState(null,'',`${location.pathname}${location.search}#${name}`);window.scrollTo({top:0,behavior:'smooth'});renderView(name)}
+function view(name){name=validViews.has(name)?name:'resumen';document.querySelectorAll('.view').forEach(x=>x.classList.toggle('active',x.id==='view-'+name));document.querySelectorAll('[data-view]').forEach(x=>x.classList.toggle('active',x.dataset.view===name));history.replaceState(null,'',location.pathname+location.search+'#'+name);window.scrollTo({top:0,behavior:'smooth'});renderView(name)}
 function renderView(name){if(!state)return;if(name==='resumen')renderSummary();if(name==='jornadas')renderScores();if(name==='equipos')renderTeams();if(name==='rankings')renderRankings();if(name==='copas')renderCup();if(name==='contenido')renderContent()}
 function totals(c){const m=c.matchdays||[];c.pointsApertura=m.slice(0,19).reduce((a,b)=>a+(Number(b)||0),0);c.pointsClausura=m.slice(19,38).reduce((a,b)=>a+(Number(b)||0),0);c.pointsGeneral=c.pointsApertura+c.pointsClausura}
 
